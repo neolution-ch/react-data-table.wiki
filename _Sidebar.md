@@ -1,5 +1,1 @@
-- .vs
-    - react-data-table.wiki
-        - FileContentIndex
-        - v17
-- [Home](Home)
+- [React-DataTable](React-DataTable)
