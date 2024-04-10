@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "doctoc": "^2.2.1",
+    "github-wiki-sidebar": "^2.0.1"
+  },
+  "scripts": {
+    "update-wiki": "yarn doctoc --github --notitle . && node sidebar.js"
+  }
+}
