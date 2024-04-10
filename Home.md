@@ -2,8 +2,8 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 - [General Rules](#general-rules)
-  - [Columns must be stale](#columns-must-be-stale)
-  - [ColumnHelper function must be stale or not affecting columns](#columnhelper-function-must-be-stale-or-not-affecting-columns)
+  - [Columns must be stable](#columns-must-be-stable)
+  - [ColumnHelper function must be stable or not affecting columns](#columnhelper-function-must-be-stable-or-not-affecting-columns)
 - [Use cases](#use-cases)
   - [Client Side Data Management](#client-side-data-management)
   - [Server Side Data Management](#server-side-data-management)
@@ -20,7 +20,7 @@ The datatable, based on [Tanstack API](https://tanstack.com/table/v8/docs/introd
 
 ## General Rules
 
-### Columns must be stale
+### Columns must be stable
 
 As Tanstack triggers a re-render each time some property passed to its API, we need to be sure that columns don't change on every render.
 For this reason, it's required to wrap columns definition in a useMemo hook.
@@ -32,7 +32,7 @@ const columns = useMemo(() => [
 ], [deps])
 ```
 
-### ColumnHelper function must be stale or not affecting columns
+### ColumnHelper function must be stable or not affecting columns
 
 If columnHelper is provided as dependency of the useMemo, the columns could start trigger a re-render each time this function change.
 For this reason, it's important that the columns do not depend from the columnHelper.
@@ -63,7 +63,7 @@ This behaviour can be overriden setting to true one or all between following par
 
 ### Client Side Data Management
 
-Data must be stale and downloading only once before being passed to the table. 
+Data must be stable and downloading only once before being passed to the table. 
 Filtering, sorting and pagination will be handled directly by Tanstack API. 
 This doesn't mean that states can't be manually edited.
 So, state management can be entirely left to the package or externally managed declaring state and passing it to the table.
