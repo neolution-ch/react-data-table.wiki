@@ -22,8 +22,8 @@ The datatable, based on [Tanstack API](https://tanstack.com/table/v8/docs/introd
 
 ### Columns must be stale
 
-As Tanstack triggers a re-render each time some property passed to its API, we need to be sure that columns don�t change on every render.
-For this reason, it�s required to wrap columns definition in a useMemo hook.
+As Tanstack triggers a re-render each time some property passed to its API, we need to be sure that columns don't change on every render.
+For this reason, it's required to wrap columns definition in a useMemo hook.
 
 ```
 const columns = useMemo(() => [
@@ -35,7 +35,7 @@ const columns = useMemo(() => [
 ### ColumnHelper function must be stale or not affecting columns
 
 If columnHelper is provided as dependency of the useMemo, the columns could start trigger a re-render each time this function change.
-For this reason, it�s important that the columns do not depend from the columnHelper.
+For this reason, it's important that the columns do not depend from the columnHelper.
 In order to achieve this, columnHelper can be declared outside the component, inside the useMemo hook or removed from the dependency array of the useMemo suppressing the eslint.
 
 ```
@@ -65,7 +65,7 @@ This behaviour can be overriden setting to true one or all between following par
 
 Data must be stale and downloading only once before being passed to the table. 
 Filtering, sorting and pagination will be handled directly by Tanstack API. 
-This doesn�t mean that states can't be manually edited.
+This doesn't mean that states can't be manually edited.
 So, state management can be entirely left to the package or externally managed declaring state and passing it to the table.
 
 ```
@@ -258,8 +258,8 @@ const { setColumnFilters, setPagination, setSorting, pagination, columnFilters, 
 
 ##### ManualPagination and manualFiltering = true 
 
-This case isn�t so trivial and require particular attention when implementing a table. \
-As described above, if we set manualPagination to true, the table will not execute any actions on pagination. In this case, when filtering, it's expected that the page index is reset to the first one, but this doesn�t happen by default.
+This case isn't so trivial and require particular attention when implementing a table. \
+As described above, if we set manualPagination to true, the table will not execute any actions on pagination. In this case, when filtering, it's expected that the page index is reset to the first one, but this doesn't happen by default.
 The datatable package implements this reset logic internally, but this works only for filter rendered by the package itself. 
 
 If there is need to render an additional external filter,the page index has to be reset manually when the filter is applied as in the following example.
